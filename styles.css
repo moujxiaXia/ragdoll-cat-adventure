@@ -1,0 +1,273 @@
+/* Ragdoll Cat Adventure - Game Styles */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    overflow: hidden;
+}
+
+.game-container {
+    position: relative;
+    width: 800px;
+    height: 600px;
+    border-radius: 10px;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+    overflow: hidden;
+}
+
+#gameCanvas {
+    display: block;
+    background: #87CEEB;
+    border-radius: 10px;
+}
+
+/* UI Overlay */
+.ui-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    padding: 10px 20px;
+    z-index: 10;
+}
+
+.hud {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 18px;
+    color: white;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+    font-weight: bold;
+}
+
+.hud .label {
+    margin-right: 5px;
+}
+
+.lives-display #lives {
+    display: inline-flex;
+}
+
+.lives-display .heart {
+    margin-right: 3px;
+}
+
+/* Screens */
+.screen {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: rgba(0, 0, 0, 0.7);
+    z-index: 100;
+    border-radius: 10px;
+}
+
+.screen.hidden {
+    display: none;
+}
+
+/* Menu Screen */
+.menu-content {
+    text-align: center;
+    color: white;
+}
+
+.game-title {
+    font-size: 48px;
+    margin-bottom: 10px;
+    color: #FFE4B5;
+    text-shadow: 3px 3px 6px rgba(0, 0, 0, 0.5);
+    animation: bounce 2s infinite;
+}
+
+.game-subtitle {
+    font-size: 24px;
+    margin-bottom: 20px;
+    color: #E0E0E0;
+}
+
+.cat-icon {
+    font-size: 80px;
+    margin-bottom: 20px;
+    animation: wave 1s infinite;
+}
+
+.instructions {
+    font-size: 16px;
+    line-height: 1.8;
+    margin-bottom: 30px;
+    color: #D0D0D0;
+}
+
+.start-prompt {
+    font-size: 20px;
+    color: #FFD700;
+    animation: pulse 1.5s infinite;
+}
+
+/* Pause Screen */
+.pause-content {
+    text-align: center;
+    color: white;
+}
+
+.pause-content h2 {
+    font-size: 36px;
+    margin-bottom: 20px;
+    color: #87CEEB;
+}
+
+.pause-content p {
+    font-size: 18px;
+    margin: 10px 0;
+    color: #E0E0E0;
+}
+
+/* Game Over Screen */
+.gameover-content {
+    text-align: center;
+    color: white;
+}
+
+.gameover-content h2 {
+    font-size: 40px;
+    margin-bottom: 20px;
+    color: #FF6B6B;
+}
+
+.final-score {
+    font-size: 24px;
+    margin-bottom: 30px;
+    color: #FFD700;
+}
+
+.restart-prompt {
+    font-size: 18px;
+    color: #E0E0E0;
+    animation: pulse 1.5s infinite;
+}
+
+/* Level Complete Screen */
+.levelcomplete-content {
+    text-align: center;
+    color: white;
+}
+
+.levelcomplete-content h2 {
+    font-size: 36px;
+    margin-bottom: 20px;
+    color: #4CAF50;
+}
+
+.level-score {
+    font-size: 24px;
+    margin-bottom: 30px;
+    color: #FFD700;
+}
+
+.next-prompt {
+    font-size: 18px;
+    color: #E0E0E0;
+    animation: pulse 1.5s infinite;
+}
+
+/* Victory Screen */
+.victory-content {
+    text-align: center;
+    color: white;
+}
+
+.victory-content h1 {
+    font-size: 42px;
+    margin-bottom: 20px;
+    color: #FFD700;
+    animation: sparkle 1s infinite;
+}
+
+.total-score {
+    font-size: 28px;
+    margin-bottom: 20px;
+    color: #87CEEB;
+}
+
+.cat-celebration {
+    font-size: 60px;
+    margin-bottom: 20px;
+    animation: dance 0.5s infinite;
+}
+
+/* Animations */
+@keyframes bounce {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-10px); }
+}
+
+@keyframes wave {
+    0%, 100% { transform: rotate(0deg); }
+    25% { transform: rotate(-10deg); }
+    75% { transform: rotate(10deg); }
+}
+
+@keyframes pulse {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.7; transform: scale(1.05); }
+}
+
+@keyframes sparkle {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.1); }
+}
+
+@keyframes dance {
+    0%, 100% { transform: translateY(0) rotate(0deg); }
+    25% { transform: translateY(-5px) rotate(-5deg); }
+    75% { transform: translateY(-5px) rotate(5deg); }
+}
+
+/* Responsive */
+@media (max-width: 850px) {
+    .game-container {
+        width: 100%;
+        height: auto;
+        aspect-ratio: 800 / 600;
+        border-radius: 0;
+    }
+
+    #gameCanvas {
+        width: 100%;
+        height: auto;
+        border-radius: 0;
+    }
+
+    .game-title {
+        font-size: 32px;
+    }
+
+    .game-subtitle {
+        font-size: 18px;
+    }
+
+    .instructions {
+        font-size: 14px;
+    }
+
+    .hud {
+        font-size: 14px;
+    }
+}

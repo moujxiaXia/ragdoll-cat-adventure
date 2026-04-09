@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>布偶猫历险记 - Ragdoll Cat Adventure</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="game-container">
+        <canvas id="gameCanvas" width="800" height="600"></canvas>
+
+        <!-- UI Overlay -->
+        <div id="ui-overlay" class="ui-overlay">
+            <div class="hud">
+                <div class="score-display">
+                    <span class="label">得分:</span>
+                    <span id="score">0</span>
+                </div>
+                <div class="lives-display">
+                    <span class="label">生命:</span>
+                    <span id="lives"></span>
+                </div>
+                <div class="level-display">
+                    <span class="label">关卡:</span>
+                    <span id="level">1</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Menu Screen -->
+        <div id="menu-screen" class="screen">
+            <div class="menu-content">
+                <h1 class="game-title">布偶猫历险记</h1>
+                <h2 class="game-subtitle">Ragdoll Cat Adventure</h2>
+                <div class="cat-icon">🐱</div>
+                <p class="instructions">
+                    使用 ← → 或 A D 移动<br>
+                    按 ↑ 或 W 或 空格 跳跃<br>
+                    按 ESC 暂停游戏
+                </p>
+                <p class="start-prompt">按 空格 开始游戏</p>
+            </div>
+        </div>
+
+        <!-- Pause Screen -->
+        <div id="pause-screen" class="screen hidden">
+            <div class="pause-content">
+                <h2>游戏暂停</h2>
+                <p>按 ESC 继续游戏</p>
+                <p>按 R 重新开始</p>
+            </div>
+        </div>
+
+        <!-- Game Over Screen -->
+        <div id="gameover-screen" class="screen hidden">
+            <div class="gameover-content">
+                <h2>游戏结束</h2>
+                <div class="final-score">
+                    <span>最终得分:</span>
+                    <span id="final-score">0</span>
+                </div>
+                <p class="restart-prompt">按 空格 重新开始</p>
+            </div>
+        </div>
+
+        <!-- Level Complete Screen -->
+        <div id="levelcomplete-screen" class="screen hidden">
+            <div class="levelcomplete-content">
+                <h2>关卡完成!</h2>
+                <div class="level-score">
+                    <span>关卡得分:</span>
+                    <span id="level-score">0</span>
+                </div>
+                <p class="next-prompt">按 空格 进入下一关</p>
+            </div>
+        </div>
+
+        <!-- Victory Screen -->
+        <div id="victory-screen" class="screen hidden">
+            <div class="victory-content">
+                <h1>🎉 恭喜通关! 🎉</h1>
+                <div class="total-score">
+                    <span>总得分:</span>
+                    <span id="total-score">0</span>
+                </div>
+                <div class="cat-celebration">🐱✨🐱✨🐱</div>
+                <p class="restart-prompt">按 空格 重新开始</p>
+            </div>
+        </div>
+    </div>
+
+    <script src="game.js"></script>
+</body>
+</html>
